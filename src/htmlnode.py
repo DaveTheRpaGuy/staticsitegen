@@ -6,6 +6,17 @@ class HTMLNode:
         self.value = value
         self.children = children
         self.props = props
+    
+    def __eq__(self, other):
+        if self.tag != other.tag:
+            return False
+        if self.value != other.value:
+            return False
+        if self.children != other.children:
+            return False
+        if self.props != other.props:
+            return False
+        return True
 
     def to_html(self):
         raise NotImplementedError
@@ -19,4 +30,4 @@ class HTMLNode:
         return output
     
     def __repr__(self):
-        return f"tag: '{self.tag}'. value: '{self.value}'. children: '{self.children}'. props: '{self.props}"
+        return f"tag: '{self.tag}'. value: '{self.value}'. children: '{self.children}'. props: '{self.props}'"
